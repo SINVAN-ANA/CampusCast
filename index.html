@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusCast</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="top-header">
+    <div>
+      <h1>CampusCast</h1>
+      <p>Simple campus event display manager</p>
+    </div>
+    <p class="student-note">Frontend mini project</p>
+  </header>
+
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h2>Menu</h2>
+      <a class="active" href="#dashboard">Dashboard</a>
+      <a href="#eventForm">Create event</a>
+      <a href="#screens">Campus screens</a>
+      <p class="side-help">Made for managing basic event announcements around campus.</p>
+    </aside>
+
+    <main id="dashboard">
+      <section class="intro">
+        <div>
+          <h2>Dashboard</h2>
+          <p>Plan your event and see what it could look like on campus screens.</p>
+        </div>
+      </section>
+
+      <section class="summary-cards" aria-label="Dashboard summary">
+        <article class="summary-card">
+          <p>Available screens</p>
+          <strong>3</strong>
+          <span>Lobby, hall and cafe</span>
+        </article>
+        <article class="summary-card">
+          <p>Event status</p>
+          <strong id="eventStatus">Draft</strong>
+          <span>Save an event to update</span>
+        </article>
+        <article class="summary-card">
+          <p>Display group</p>
+          <strong id="groupSummary">All</strong>
+          <span id="savedSummary">Nothing saved yet</span>
+        </article>
+      </section>
+
+      <section class="work-area">
+        <form id="eventForm">
+          <h2>Create an event</h2>
+          <p class="form-description">Fill in the details below. The preview will update as you type.</p>
+
+          <label for="eventName">Event name</label>
+          <input id="eventName" required placeholder="Campus Innovation Day">
+
+          <label for="eventDate">Event date</label>
+          <input id="eventDate" type="date">
+
+          <label for="eventVenue">Venue</label>
+          <input id="eventVenue" placeholder="Main Auditorium">
+
+          <label for="displayGroup">Display group</label>
+          <select id="displayGroup">
+            <option>All campus displays</option>
+            <option>Main Lobby</option>
+            <option>Auditorium</option>
+            <option>Cafeteria</option>
+          </select>
+
+          <label for="screenContent">Content</label>
+          <select id="screenContent">
+            <option>Welcome slide</option>
+            <option>Event schedule</option>
+            <option>Speaker profile</option>
+            <option>Announcement</option>
+          </select>
+
+          <button type="submit">Save event</button>
+          <button type="button" id="resetButton" class="secondary">Clear saved event</button>
+          <p id="message" aria-live="polite"></p>
+        </form>
+
+        <section class="preview">
+          <p class="preview-title">LIVE PREVIEW</p>
+          <p class="tag" id="previewContent">WELCOME SLIDE</p>
+          <p class="tag" id="previewGroup">ALL CAMPUS DISPLAYS</p>
+          <h2 id="previewName">Your event starts here.</h2>
+          <p id="previewVenue">Add a venue to complete your event details.</p>
+          <p id="previewDate">Event date: To be announced</p>
+          <small>CampusCast display preview</small>
+        </section>
+      </section>
+
+      <section class="preview-controls" aria-label="Preview controls">
+        <p>Try the interactive preview:</p>
+        <button type="button" class="small-button" id="sampleButton">Use sample event</button>
+        <button type="button" class="small-button secondary" id="themeButton">Switch to dark preview</button>
+      </section>
+
+      <section class="screens" id="screens">
+        <h2>Campus screens</h2>
+        <p>Click a screen to change the display group in the preview.</p>
+        <div class="screen-list">
+          <button type="button" class="screen-card" data-group="Main Lobby"><strong>Main Lobby</strong><span>Screen 01 · Available</span></button>
+          <button type="button" class="screen-card" data-group="Auditorium"><strong>Auditorium</strong><span>Screen 02 · Available</span></button>
+          <button type="button" class="screen-card" data-group="Cafeteria"><strong>Cafeteria</strong><span>Screen 03 · Available</span></button>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
